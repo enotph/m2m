@@ -12,10 +12,8 @@ def articles_list(request):
         'scopes__tag'
     ).all()
 
-    articles = articles.order_by('-published_at')
-
     context = {
-        'articles': articles
+        'object_list': articles
     }
 
     return render(request, template, context)
