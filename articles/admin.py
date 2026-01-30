@@ -9,11 +9,9 @@ class ScopeInlineFormset(BaseInlineFormSet):
 
 
     def clean(self):
-
         main_scopes_count = 0
 
         for form in self.forms:
-
             if not form.cleaned_data or form.cleaned_data.get('DELETE'):
                 continue
 
@@ -31,7 +29,6 @@ class ScopeInlineFormset(BaseInlineFormSet):
 
 
 class ScopeInline(admin.TabularInline):
-
     model = Scope
     formset = ScopeInlineFormset
     extra = 1
@@ -39,14 +36,12 @@ class ScopeInline(admin.TabularInline):
 
 @admin.register(Tag)
 class TagAdmin(admin.ModelAdmin):
-
     list_display = ['name']
     search_fields = ['name']
 
 
 @admin.register(Article)
 class ArticleAdmin(admin.ModelAdmin):
-
     list_display = ['title', 'published_at']
     list_filter = ['published_at']
     search_fields = ['title', 'text']
